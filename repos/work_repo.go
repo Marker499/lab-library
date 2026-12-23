@@ -38,3 +38,17 @@ func (r *WorkRepo) FindAll() ([]models.Work, error) {
 	}
 	return works, nil
 }
+
+func (r *WorkRepo) FindOne(workid int) (*models.Work, error) {
+	var w models.Work
+	err := r.db.QueryRow(
+		"SELECT * FROM works WHERE id = ?",
+		workid,
+	).Scan(&w.Id,
+		&w.Name,
+		&w.SubjectId)
+	if err != nil {
+		return nil, err
+	}
+	return &w, nil
+}

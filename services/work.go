@@ -6,15 +6,22 @@ import (
 )
 
 type WorkService struct {
-	repo *repos.WorkRepo
+	w_repo *repos.WorkRepo
+	q_repo *repos.QuestionRepo
 }
 
-func NewWorkService(repo *repos.WorkRepo) *WorkService {
+func NewWorkService(w_repo *repos.WorkRepo, q_repo *repos.QuestionRepo) *WorkService {
 	return &WorkService{
-		repo: repo,
+		w_repo: w_repo,
+		q_repo: q_repo,
 	}
 }
 
 func (s *WorkService) GetAll() ([]models.Work, error) {
-	return s.repo.FindAll()
+	return s.w_repo.FindAll()
+}
+
+func (s *WorkService) GetOne(work_id int) (models.FullWork, error) {
+	var w models.FullWork
+
 }

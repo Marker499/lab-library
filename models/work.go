@@ -5,3 +5,8 @@ type Work struct {
 	Name      string
 	SubjectId int
 }
+
+type FullWork struct {
+	Work,
+	questions []Question
+}
